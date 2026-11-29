@@ -43,7 +43,7 @@
     steam.enable = true;
     tablet.enable = true;
     vm = {
-      qemu = true;
+      qemu = false;
       waydroid = false;
     };
     warp.enable = false;
@@ -56,7 +56,7 @@
     perf.enable = true;
     docker.enable = false;
     keyd.enable = true;
-    sql.enable = true;
+    sql.enable = false;
     hotspot.enable = true;
     iotDev.enable = true;
   };

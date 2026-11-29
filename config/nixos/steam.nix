@@ -11,7 +11,7 @@
       enable = true;
       extraCompatPackages = [
         # proton-ge-bin
-        pkgs.tempPkgs.proton-wineland.proton-wineland-bin
+        pkgs.proton-wineland-bin
       ];
       protontricks.enable = true;
     };

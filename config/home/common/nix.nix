@@ -31,7 +31,6 @@ in
 
       programs.nh = {
         enable = true;
-        package = pkgs.nh.override { inherit (pkgs) nix-output-monitor; };
         flake = "${config.home.homeDirectory}/Config";
       };
     }

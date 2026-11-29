@@ -49,14 +49,14 @@ in
       };
       obs.enable = false;
       office = {
-        enable = true;
+        enable = false;
         installSpellingDicts = true;
         configureMime = true;
       };
       obsidian.enable = true;
       distrobox.enable = false;
       gplates.enable = false;
-      qgis.enable = true;
+      qgis.enable = false;
       qbittorrent.enable = true;
       discord.enable = true;
     };
@@ -112,7 +112,7 @@ in
         };
       };
       warn-low-battery.enable = true;
-      easyeffects.enable = true;
+      easyeffects.enable = false;
     };
 
     dev = {
@@ -141,7 +141,7 @@ in
         discordRPC = true;
       };
       games = {
-        osu.enable = true;
+        osu.enable = false;
         mcpe.enable = false;
         minecraft.enable = true;
       };
