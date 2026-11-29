@@ -10,7 +10,7 @@
     programs.steam = {
       enable = true;
       extraCompatPackages = [
-        # proton-ge-bin
+        pkgs.proton-ge-bin
         pkgs.proton-wineland-bin
       ];
       protontricks.enable = true;
