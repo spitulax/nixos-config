@@ -2,17 +2,17 @@
 
 ---@type PluginConfig
 return {
-  spec = {
-    "vyfor/cord.nvim",
-    lazy = false,
-  },
+    spec = {
+        "vyfor/cord.nvim",
+        lazy = false,
+    },
 
-  opts = function()
-    return {
-      display = {
-        theme = "catppuccin",
-        flavor = "accent",
-      },
-    }
-  end,
+    opts = function()
+        return {
+            display = {
+                theme = "catppuccin",
+                flavor = "accent",
+            },
+        }
+    end,
 }

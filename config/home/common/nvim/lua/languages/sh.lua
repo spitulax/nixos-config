@@ -1,4 +1,4 @@
 ---@type LanguageConfig
 return {
-  indent = 4,
+    indent = 4,
 }

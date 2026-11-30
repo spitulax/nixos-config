@@ -2,17 +2,17 @@
 
 ---@type PluginConfig
 return {
-  spec = {
-    "chomosuke/typst-preview.nvim",
-    ft = "typst",
-  },
+    spec = {
+        "chomosuke/typst-preview.nvim",
+        ft = "typst",
+    },
 
-  opts = function()
-    return {
-      dependencies_bin = {
-        ["tinymist"] = "tinymist",
-        ["websocat"] = "websocat",
-      },
-    }
-  end,
+    opts = function()
+        return {
+            dependencies_bin = {
+                ["tinymist"] = "tinymist",
+                ["websocat"] = "websocat",
+            },
+        }
+    end,
 }

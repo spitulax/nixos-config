@@ -2,10 +2,10 @@
 
 ---@type PluginConfig
 return {
-  spec = {
-    "wakatime/vim-wakatime",
-    lazy = false,
-  },
+    spec = {
+        "wakatime/vim-wakatime",
+        lazy = false,
+    },
 
-  config = function(_, _) end,
+    config = function(_, _) end,
 }

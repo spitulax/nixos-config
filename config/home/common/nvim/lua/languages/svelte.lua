@@ -1,6 +1,6 @@
 ---@type LanguageConfig
 return {
-  formatter = "deno_fmt",
-  lsp_name = "svelte",
-  indent = 4,
+    formatter = "deno_fmt",
+    lsp_name = "svelte",
+    indent = 4,
 }

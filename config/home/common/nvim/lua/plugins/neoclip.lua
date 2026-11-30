@@ -2,18 +2,18 @@
 
 ---@type PluginConfig
 return {
-  spec = { "AckslD/nvim-neoclip.lua" },
+    spec = { "AckslD/nvim-neoclip.lua" },
 
-  opts = function()
-    return {
-      default_register = { '"', "+", "*" },
-      keys = {
-        telescope = {
-          i = {
-            paste = "<c-v>",
-          },
-        },
-      },
-    }
-  end,
+    opts = function()
+        return {
+            default_register = { '"', "+", "*" },
+            keys = {
+                telescope = {
+                    i = {
+                        paste = "<c-v>",
+                    },
+                },
+            },
+        }
+    end,
 }

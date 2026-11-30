@@ -15,12 +15,12 @@ opt.laststatus = 3
 opt.showmode = false
 opt.splitkeep = "screen"
 opt.listchars = {
-  space = "·",
-  tab = "<->",
-  trail = "∼",
-  nbsp = "-",
-  extends = "→",
-  precedes = "←",
+    space = "·",
+    tab = "<->",
+    trail = "∼",
+    nbsp = "-",
+    extends = "→",
+    precedes = "←",
 }
 opt.fillchars = { eob = " " }
 opt.list = true

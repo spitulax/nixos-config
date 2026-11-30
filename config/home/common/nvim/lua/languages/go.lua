@@ -1,5 +1,5 @@
 ---@type LanguageConfig
 return {
-  lsp_name = "gopls",
-  formatter = "gofmt",
+    lsp_name = "gopls",
+    formatter = "gofmt",
 }
