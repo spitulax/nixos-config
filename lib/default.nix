@@ -406,7 +406,7 @@
               (lib.mapAttrs
                 (k: v: {
                   inherit (cfg.${k}) enable;
-                  inherit (v) pkgs;
+                  pkgs = v.pkgs or [ ];
                 })
                 modules)));
     };

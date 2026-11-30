@@ -21,19 +21,11 @@ in
       withNodeJs = false;
       withPython3 = true;
       withRuby = false;
-      extraWrapperArgs = [
-        "--prefix"
-        "PATH"
-        ":"
-        "${lib.makeBinPath (with pkgs; [
-          lua51Packages.lua
-          lua51Packages.luarocks-nix
-          gcc # C compiler is needed to install treesitter parsers
-        ])}"
+      extraPackages = with pkgs; [
+        lua51Packages.lua
+        lua51Packages.luarocks-nix
+        gcc # C compiler is needed to install treesitter parsers
       ];
-      # extraPackages = with pkgs; [
-      #
-      # ];
       # extraPython3Packages = ps: with ps; [
       #   pynvim
       # ];

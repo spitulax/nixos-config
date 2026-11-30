@@ -39,16 +39,16 @@ return {
     for name, args in pairs(languages.lsp_servers()) do
       local config = args
 
-      if args.on_init ~= nil then
-        config.on_init = function(client, result)
-          -- Disable semanticTokens
-          if client.supports_method("textDocument/semanticTokens") then
-            client.server_capabilities.semanticTokensProvider = nil
-          end
-
-          args.on_init(client, result)
-        end
-      end
+      -- if args.on_init ~= nil then
+      --   config.on_init = function(client, result)
+      --     -- Disable semanticTokens
+      --     if client.supports_method("textDocument/semanticTokens") then
+      --       client.server_capabilities.semanticTokensProvider = nil
+      --     end
+      --
+      --     args.on_init(client, result)
+      --   end
+      -- end
 
       config.capabilities =
         vim.tbl_extend("force", capabilities, args.capabilities or {})

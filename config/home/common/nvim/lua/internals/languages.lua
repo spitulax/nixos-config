@@ -35,7 +35,13 @@ end
 M.lsp_servers = function()
   local servers = {}
   for _, config in pairs(configs) do
-    if config.lsp_name ~= nil then
+    if vim.islist(config.lsp_name) then
+      local lsp_names = config.lsp_name
+      ---@cast lsp_names string[]
+      for _, lsp_name in ipairs(lsp_names) do
+        servers[lsp_name] = config.lsp_config[lsp_name] or {}
+      end
+    elseif config.lsp_name ~= nil then
       servers[config.lsp_name] = config.lsp_config or {}
     end
   end

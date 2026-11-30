@@ -9,6 +9,10 @@ let
     packages
     ;
 
+  inherit (lib)
+    mkIf
+    ;
+
   cfg = config.configs.dev;
 
   # ISSUE:
@@ -107,6 +111,11 @@ let
       ];
     };
 
+    go-config = {
+      desc = "Go (configuration only)";
+      default = true;
+    };
+
     godot = {
       desc = "Godot Engine";
       pkgs = [
@@ -119,7 +128,14 @@ let
       desc = "JavaScript and TypeScript";
       pkgs = [
         deno
+        typescript-language-server
+        emmet-language-server
       ];
+    };
+
+    javascript-config = {
+      desc = "JavaScript and TypeScript (configuration only)";
+      default = true;
     };
 
     lua = {
@@ -190,6 +206,11 @@ let
       ];
     };
 
+    rust-config = {
+      desc = "Rust (configuration only)";
+      default = true;
+    };
+
     php = {
       desc = "PHP";
       pkgs = [
@@ -249,13 +270,13 @@ in
       };
     }
 
-    (lib.mkIf cfg.adb.enable {
+    (mkIf cfg.adb.enable {
       configs.cli.aliases.extraAliases = {
         scrcpy = "scrcpy --render-driver=opengl";
       };
     })
 
-    (lib.mkIf cfg.flutter.enable {
+    (mkIf cfg.flutter.enable {
       configs.dev.adb.enable = lib.mkForce true;
 
       home.sessionVariables = rec {
@@ -264,15 +285,35 @@ in
       };
     })
 
-    (lib.mkIf cfg.misc.enable {
-      home.file.".cargo/config.toml".text = ''
-        [build]
-        target-dir = "${config.home.homeDirectory}/.cargo/target"
+    (mkIf cfg.go-config.enable {
+      home.sessionVariables.GOPATH = "${config.xdg.dataHome}/go";
+    })
 
-        [profile.benchmark]
-        inherits = "release"
-        debug = "line-tables-only"
-      '';
+    (mkIf cfg.javascript-config.enable {
+      home = rec {
+        sessionVariables.DENO_INSTALL_ROOT = "${config.xdg.dataHome}/deno";
+        sessionPath = [ "${sessionVariables.DENO_INSTALL_ROOT}/bin" ];
+      };
+      programs.neovim.extraWrapperArgs = [
+        "--set"
+        "VUE_LS_PATH"
+        "${pkgs.vue-language-server}"
+      ];
+    })
+
+    (mkIf cfg.rust-config.enable {
+      home = rec {
+        sessionVariables.CARGO_HOME = "${config.xdg.dataHome}/cargo";
+        sessionPath = [ "${sessionVariables.CARGO_HOME}/bin" ];
+        file."${sessionVariables.CARGO_HOME}/config.toml".text = ''
+          [build]
+          target-dir = "${sessionVariables.CARGO_HOME}/target"
+
+          [profile.benchmark]
+          inherits = "release"
+          debug = "line-tables-only"
+        '';
+      };
     })
   ];
 }

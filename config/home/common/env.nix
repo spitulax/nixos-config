@@ -78,27 +78,27 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.sessionPath = [
-      "${home}/.local/bin"
-      "${home}/.cargo/bin"
-    ] ++ cfg.extraPath;
+    home = rec {
+      sessionPath = [
+        "${home}/.local/bin"
+      ] ++ cfg.extraPath;
 
-    home.sessionVariables = {
-      GPG_TTY = "$(tty)";
-      WINEPREFIX = "${config.xdg.dataHome}/wine";
-      NIXOS_PROFILE = "/nix/var/nix/profiles/system";
-      HM_PROFILE = "${config.xdg.stateHome}/nix/profiles/home-manager";
-      USER_PROFILE = "${config.xdg.stateHome}/nix/profiles/profile"; # aka ~/.nix-profile
-      GOPATH = "${config.xdg.dataHome}/go";
-    }
-    // mapAttrs'
-      (k: v:
-        nameValuePair
-          defaultProgramOptions.${k}
-          v
-      )
-      (stripAttrs cfg.defaultPrograms)
-    // cfg.extraVariables;
+      sessionVariables = {
+        GPG_TTY = "$(tty)";
+        WINEPREFIX = "${config.xdg.dataHome}/wine";
+        NIXOS_PROFILE = "/nix/var/nix/profiles/system";
+        HM_PROFILE = "${config.xdg.stateHome}/nix/profiles/home-manager";
+        USER_PROFILE = "${config.xdg.stateHome}/nix/profiles/profile"; # aka ~/.nix-profile
+      }
+      // mapAttrs'
+        (k: v:
+          nameValuePair
+            defaultProgramOptions.${k}
+            v
+        )
+        (stripAttrs cfg.defaultPrograms)
+      // cfg.extraVariables;
+    };
 
     xdg = {
       enable = true;
