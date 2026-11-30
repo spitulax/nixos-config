@@ -26,8 +26,12 @@
 --- `opts` and `mappings` must be functions if they call `require` to a plugin module, because the `PluginConfig` is first evaluated before loading the plugin
 
 ---@class LanguageConfig
+---@field disable? boolean
 ---@field lsp_name? string|string[]    -- require("lspconfig").<lsp_name>.setup(<lsp_config>)
 ---@field formatter? string|string[]   -- formatter from conform.nvim. If "lsp", falls back to LSP formatter
 ---@field autocmd? fun()
 ---@field indent? number|"tab"
 ---@field fts? string[]  -- filetypes to apply (file name not included)
+
+---@class LspConfig: vim.lsp.Config
+---@field disable? boolean

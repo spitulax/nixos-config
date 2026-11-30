@@ -4,7 +4,7 @@ local clangd_allowlist = {
     "/nix/store/*clang-wrapper*/bin/*",
 }
 
----@type vim.lsp.Config
+---@type LspConfig
 return {
     cmd = {
         "clangd",

@@ -1,4 +1,14 @@
----@type vim.lsp.Config
+local plugins = {}
+
+if vim.env.VUE_LS_PATH ~= nil then
+    table.insert(plugins, {
+        name = "@vue/typescript-plugin",
+        location = vim.env.VUE_LS_PATH .. "/lib/language-tools/packages/language-server",
+        languages = { "vue" },
+    })
+end
+
+---@type LspConfig
 return {
     filetypes = {
         "javascript",
@@ -21,12 +31,6 @@ return {
         on_dir(project_root or vim.fn.getcwd())
     end,
     init_options = {
-        plugins = {
-            {
-                name = "@vue/typescript-plugin",
-                location = vim.env.VUE_LS_PATH .. "/lib/language-tools/packages/language-server",
-                languages = { "vue" },
-            },
-        },
+        plugins = plugins,
     },
 }

@@ -1,4 +1,4 @@
----@type vim.lsp.Config
+---@type LspConfig
 return {
     settings = {
         pylsp = {

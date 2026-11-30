@@ -129,7 +129,7 @@ let
       pkgs = [
         deno
         typescript-language-server
-        emmet-language-server
+        vue-language-server
       ];
     };
 
@@ -289,16 +289,19 @@ in
       home.sessionVariables.GOPATH = "${config.xdg.dataHome}/go";
     })
 
-    (mkIf cfg.javascript-config.enable {
-      home = rec {
-        sessionVariables.DENO_INSTALL_ROOT = "${config.xdg.dataHome}/deno";
-        sessionPath = [ "${sessionVariables.DENO_INSTALL_ROOT}/bin" ];
-      };
+    (mkIf cfg.javascript.enable {
       programs.neovim.extraWrapperArgs = [
         "--set"
         "VUE_LS_PATH"
         "${pkgs.vue-language-server}"
       ];
+    })
+
+    (mkIf cfg.javascript-config.enable {
+      home = rec {
+        sessionVariables.DENO_INSTALL_ROOT = "${config.xdg.dataHome}/deno";
+        sessionPath = [ "${sessionVariables.DENO_INSTALL_ROOT}/bin" ];
+      };
     })
 
     (mkIf cfg.rust-config.enable {

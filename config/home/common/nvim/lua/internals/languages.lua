@@ -12,7 +12,10 @@ local function make_configs(config_path)
         if vim.is_callable(config) then
             config = config()
         end
-        configs[ft] = config
+        if config.disable == nil || !config.disable then
+            config.disable = nil
+            configs[ft] = config
+        end
     end
     return configs
 end

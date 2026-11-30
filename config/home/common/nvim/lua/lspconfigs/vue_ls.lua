@@ -1,0 +1,2 @@
+---@type LspConfig
+return {}
