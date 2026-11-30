@@ -2,10 +2,9 @@
 
 ## Config
 
-The modules are used by `myLib.nixosConfig`. `outputs.nixosConfigModule` is
-imported to utilise the
-[NixOS config module](../config/README.md#nixos-config-module). See
-[here](./barbatos/default.nix) for an example of NixOS config module.
+The modules are used by `myLib.nixosConfig`. `outputs.nixosConfigModule` is imported to utilise the
+[NixOS config module](../config/README.md#nixos-config-module). See [here](./barbatos/default.nix)
+for an example of NixOS config module.
 
 ## Special Arguments
 

@@ -1,0 +1,7 @@
+{
+  "fmt": {
+    "lineWidth": 100,
+    "indentWidth": 4
+  },
+  "unstable": ["fmt-component"]
+}

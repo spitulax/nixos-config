@@ -6,7 +6,7 @@ return {
     "typescriptreact",
     "javascriptreact",
   },
-  formatter = "prettier4",
-  lsp_name = "ts_ls",
+  formatter = "deno_fmt",
+  lsp_name = "denols",
   indent = 4,
 }

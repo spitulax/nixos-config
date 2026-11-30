@@ -6,5 +6,5 @@ return {
     "json",
     "jsonc",
   },
-  formatter = "prettier2",
+  formatter = "deno_fmt",
 }

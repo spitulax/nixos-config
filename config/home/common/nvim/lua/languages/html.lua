@@ -5,6 +5,6 @@ return {
     "scss",
     "html",
   },
-  formatter = "prettier4",
+  formatter = "deno_fmt",
   indent = 4,
 }

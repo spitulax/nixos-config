@@ -118,12 +118,7 @@ let
     javascript = {
       desc = "JavaScript and TypeScript";
       pkgs = [
-        nodejs
-        pnpm
-        typescript
-        typescript-language-server
-        svelte-language-server
-        prettier
+        deno
       ];
     };
 
