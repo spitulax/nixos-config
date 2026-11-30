@@ -2,12 +2,19 @@ local M = {}
 
 local utils = require("utils")
 
----@type table<string, LanguageConfig>
-local configs = {}
-for name, _ in vim.fs.dir(utils.language_config_path) do
-    local ft = name:gsub(".lua", "", 1)
-    local config = require("languages." .. ft)
-    configs[ft] = config
+---@param config_path string
+---@return table
+local function make_configs(config_path)
+    local configs = {}
+    for name, _ in vim.fs.dir(config_path) do
+        local ft = name:gsub(".lua", "", 1)
+        local config = require(vim.fs.basename(config_path) .. "." .. ft)
+        if vim.is_callable(config) then
+            config = config()
+        end
+        configs[ft] = config
+    end
+    return configs
 end
 
 ---@param config LanguageConfig
@@ -22,7 +29,9 @@ end
 ---@param cond fun(config: LanguageConfig): boolean
 ---@param callback fun(config: LanguageConfig, ft: string)
 local function each_config(cond, callback)
-    for f, config in pairs(configs) do
+    ---@type table<string, LanguageConfig>
+    local lang_configs = make_configs(utils.language_config_path)
+    for f, config in pairs(lang_configs) do
         if cond(config) then
             each_ft(config, f, function(ft)
                 callback(config, ft)
@@ -31,21 +40,14 @@ local function each_config(cond, callback)
     end
 end
 
----@return table<string, table>
+---@return table<string, vim.lsp.Config>
 M.lsp_servers = function()
-    local servers = {}
-    for _, config in pairs(configs) do
-        if vim.islist(config.lsp_name) then
-            local lsp_names = config.lsp_name
-            ---@cast lsp_names string[]
-            for _, lsp_name in ipairs(lsp_names) do
-                servers[lsp_name] = config.lsp_config[lsp_name] or {}
-            end
-        elseif config.lsp_name ~= nil then
-            servers[config.lsp_name] = config.lsp_config or {}
-        end
-    end
-    return servers
+    return make_configs(utils.lsp_config_path)
+end
+
+---@return table<string, table>
+M.formatters = function()
+    return make_configs(utils.formatter_config_path)
 end
 
 ---@return table<string, string[]>
@@ -86,7 +88,13 @@ M.autocmds = function()
                 end
 
                 if config.indent ~= nil then
-                    utils.indent(config.indent)
+                    if config.indent == "tab" then
+                        utils.indent_tab()
+                    else
+                        local indent = config.indent
+                        ---@cast indent number
+                        utils.indent(indent)
+                    end
                 end
             end,
         })

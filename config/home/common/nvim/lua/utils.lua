@@ -52,9 +52,12 @@ assert(type(M.config_path) == "string")
 
 ---@type string
 M.plugin_config_path = vim.fs.joinpath(M.config_path, "lua/plugins")
-
 ---@type string
 M.language_config_path = vim.fs.joinpath(M.config_path, "lua/languages")
+---@type string
+M.lsp_config_path = vim.fs.joinpath(M.config_path, "lua/lspconfigs")
+---@type string
+M.formatter_config_path = vim.fs.joinpath(M.config_path, "lua/formatters")
 
 ---@param name string
 ---@param opts table?

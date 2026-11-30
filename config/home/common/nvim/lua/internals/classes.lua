@@ -27,8 +27,7 @@
 
 ---@class LanguageConfig
 ---@field lsp_name? string|string[]    -- require("lspconfig").<lsp_name>.setup(<lsp_config>)
----@field lsp_config? table|table<string, table> -- if `lsp_name` is a list, `lsp_config` is a table whose keys corresponds to the LSP names
 ---@field formatter? string|string[]   -- formatter from conform.nvim. If "lsp", falls back to LSP formatter
 ---@field autocmd? fun()
----@field indent? number
+---@field indent? number|"tab"
 ---@field fts? string[]  -- filetypes to apply (file name not included)
