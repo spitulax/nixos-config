@@ -106,7 +106,7 @@ Here are some of the programs configured in this repo.
 
 #### Desktop
 
-- **Display Manager**: [ReGreet]
+- **Display Manager**: None
 - **Window Manager (Wayland)**: [Sway]
 
 #### CLI Tools
@@ -137,11 +137,9 @@ Here are some of the programs configured in this repo.
 #### Misc
 
 - **Terminal Colorschemes**: [Rosé Pine]
-- **GTK Theme**: [Fluent GTK Theme]
-- **Qt Theme**: [Materia KDE]
 - **Font**: [Iosevka] with [Nerd Fonts]
 - **File Syncing**: [Syncthing]
-- **Key Remapper**: [Keymapper]
+- **Key Remapper**: [keyd]
 - **Secret Management**: [sops.nix]
 
 #### And More!
@@ -175,7 +173,6 @@ Dotfiles by other people that massively helped my Nix journey.
 [Iosevka]: https://github.com/be5invis/Iosevka
 [Nerd Fonts]: https://github.com/ryanoasis/nerd-fonts
 [Syncthing]: https://github.com/syncthing/syncthing
-[Keymapper]: https://github.com/houmain/keymapper
 [Sway]: https://swaywm.org/
 [Tmux]: https://github.com/tmux/tmux
 [Dolphin]: https://apps.kde.org/dolphin
@@ -184,7 +181,5 @@ Dotfiles by other people that massively helped my Nix journey.
 [Krita]: https://krita.org/
 [Gwenview]: https://apps.kde.org/gwenview
 [Okular]: https://invent.kde.org/graphics/okular
-[ReGreet]: https://github.com/rharish101/ReGreet
-[Fluent GTK Theme]: https://github.com/vinceliuice/Fluent-gtk-theme
-[Materia KDE]: https://github.com/PapirusDevelopmentTeam/materia-kde
 [sops.nix]: https://github.com/Mic92/sops-nix
+[keyd]: https://github.com/rvaiya/keyd

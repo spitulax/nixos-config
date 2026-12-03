@@ -32,6 +32,7 @@ return {
         local languages = require("internals.languages")
 
         vim.diagnostic.config({
+            underline = false,
             virtual_text = false,
         })
         vim.diagnostic.enable(true)
