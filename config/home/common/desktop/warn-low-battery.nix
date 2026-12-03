@@ -30,12 +30,13 @@ in
       Unit = {
         Description = "Warns user when the battery reaches `services.upower.percentageLow` with `notify-send`";
         After = "graphical-session.target";
+        PartOf = "graphical-session.target";
       };
       Service = {
         Type = "exec";
         ExecStart = "${lib.meta.getExe unitScript}";
         Restart = "always";
-        Slice = "background-graphical.slice";
+        Slice = "background.slice";
       };
       Install.WantedBy = [ "graphical-session.target" ];
     };

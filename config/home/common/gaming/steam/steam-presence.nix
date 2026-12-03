@@ -50,9 +50,9 @@ let
     Unit = {
       Description = "Discord rich presence for Steam";
       After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
     };
-    Install.WantedBy = [ "default.target" ];
-
+    Install.WantedBy = [ "graphical.target" ];
     Service =
       let
         preStartScript = pkgs.writeShellScriptBin "steam-presence-pre-start" ''
@@ -114,8 +114,9 @@ let
         ExecStart = "${package}/bin/steam-presence";
         ExecStartPre = "${preStartScript}/bin/steam-presence-pre-start";
         WorkingDirectory = "%h/.local/state/steam-presence";
-        Restart = "on-failure";
+        Restart = "always";
         RestartSec = "10s";
+        Slice = "user.slice";
       };
   };
 in

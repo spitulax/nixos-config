@@ -14,7 +14,7 @@ in
     ./mako
     # ./rofi
     ./sway
-    ./tofi
+    # ./tofi
     # ./waybar
     ./brightness.nix
     ./cliphist.nix

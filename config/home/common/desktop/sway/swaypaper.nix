@@ -82,6 +82,7 @@ in
       Unit = {
         Description = "Display wallpaper on Sway";
         After = "sway-session.target";
+        PartOf = "sway-session.target";
       };
       Service = {
         Type = "oneshot";
@@ -90,7 +91,7 @@ in
           "PATH=${lib.makeBinPath [ pkgs.sway ]}"
         ];
       };
-      # Install.WantedBy = [ "sway-session.target" ];
+      Install.WantedBy = [ "sway-session.target" ];
     };
   };
 }

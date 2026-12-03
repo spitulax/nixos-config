@@ -55,13 +55,14 @@ in
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
         serviceConfig = {
-          Type = "simple";
+          Type = "exec";
           User = cfg.user;
           Group = cfg.group;
           ExecStart = "${getExe cfg.package} --datadir '${cfg.dataDir}'";
           WorkingDirectory = cfg.dataDir;
           Restart = "on-failure";
           TimeoutSec = 15;
+          Slice = "user.slice";
         };
       };
     };

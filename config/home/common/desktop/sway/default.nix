@@ -14,6 +14,7 @@ let
     ;
 
   inherit (config.configs.env) defaultPrograms;
+  inherit (config.configs.desktop.sway) colors;
 
   run = cmd: "'${cmd}'";
   runTerm = cmd: run "${defaultPrograms.terminal} ${cmd}";
@@ -36,31 +37,15 @@ let
     swaylock = run "swaylock & sleep 1 && systemctl suspend";
   };
 
-  # TODO: global theming
-  colors = {
-    base = "#191724";
-    surface = "#1f1d2e";
-    overlay = "#26233a";
-    muted = "#6e6a86";
-    subtle = "#908caa";
-    text = "#e0def4";
-    love = "#eb6f92";
-    gold = "#f6c177";
-    rose = "#ebbcba";
-    pine = "#31748f";
-    foam = "#9ccfd8";
-    iris = "#c4a7e7";
-    highlightLow = "#21202e";
-    highlightMed = "#403d52";
-    highlightHigh = "#524f67";
-  };
-
   fontSize = 11.0;
   borderSize = 3;
 in
 {
   imports = [
+    ./i3status.nix
     ./swaypaper.nix
+    ./tofi.nix
+    ./xdg-desktop-portal.nix
   ];
 
   options.configs.desktop.sway = {
@@ -69,6 +54,29 @@ in
       type = types.attrsOf (types.attrsOf types.str);
       description = "The monitor configuration";
     };
+    colors = mkOption {
+      readOnly = true;
+      type = types.attrsOf (types.str);
+      default = {
+        # TODO: global theming
+        base = "#191724";
+        surface = "#1f1d2e";
+        overlay = "#26233a";
+        muted = "#6e6a86";
+        subtle = "#908caa";
+        text = "#e0def4";
+        love = "#eb6f92";
+        gold = "#f6c177";
+        rose = "#ebbcba";
+        pine = "#31748f";
+        foam = "#9ccfd8";
+        iris = "#c4a7e7";
+        highlightLow = "#21202e";
+        highlightMed = "#403d52";
+        highlightHigh = "#524f67";
+      };
+    };
+
   };
 
   config = lib.mkIf cfg.enable {
@@ -79,7 +87,6 @@ in
       brightness.enable = mkDefault true;
       volume.enable = mkDefault true;
       mako.enable = mkDefault true;
-      tofi.enable = mkDefault true;
       polkitAgent.enable = mkDefault true;
     };
 
@@ -319,154 +326,10 @@ in
         for_window [app_id="org\.kde\.polkit-kde-authentication-agent-1"] floating enable
         for_window [app_id="pinentry-.*"] focus
 
-        exec_always 'systemctl --user start swaypaper.service'
+        # Automatically executed by systemd
+        #exec_always 'systemctl --user start swaypaper.service'
       '';
     };
-
-    xdg.configFile."tofi/common".text = ''
-      font = "monospace"
-      font-size = 12
-
-      text-color = ${colors.text}
-
-      prompt-color = ${colors.base}
-      prompt-background = ${colors.love}
-      prompt-background-padding = 0, 8
-      prompt-background-corner-radius = 0
-
-      placeholder-color = ${colors.text}a8
-      placeholder-background = ${colors.base}
-      placeholder-background-padding = 0
-      placeholder-background-corner-radius = 0
-
-      input-background = ${colors.base}
-      input-background-padding = 0
-      input-background-corner-radius = 0
-
-      default-result-background = ${colors.base}
-      default-result-background-padding = 0
-      default-result-background-corner-radius = 0
-
-      alternate-result-color = ${colors.subtle}
-      alternate-result-background = ${colors.base}
-      alternate-result-background-padding = 0
-      alternate-result-background-corner-radius = 0
-
-      selection-color = ${colors.base}
-      selection-background = ${colors.love}
-      selection-background-padding = 0, 4
-      selection-background-corner-radius = 0
-      selection-match-color = ${colors.base}
-
-      text-cursor = true
-      text-cursor-style = block
-
-      prompt-text = "RUN"
-      prompt-padding = 16
-      result-spacing = 20
-      horizontal = true
-      min-input-width = 128
-
-      width = 100%
-      height = 24
-      background-color = ${colors.base}
-      outline-width = 0
-      border-width = 0
-      padding-top = 0
-      padding-bottom = 0
-      padding-left = 0
-      padding-right = 0
-
-      anchor = bottom
-    '';
-
-    xdg.configFile."tofi/config".text = ''
-      include = "./common"
-    '';
-
-    xdg.configFile."tofi/vertical".text = ''
-      include = "./common"
-
-      anchor = bottom
-      result-spacing = 4
-      width = 100%
-      height = 256
-      horizontal = false
-    '';
-
-    xdg.configFile."i3status/config".text = ''
-      general {
-          output_format = "i3bar"
-          colors = true
-          interval = 1
-      }
-
-      order += "volume master"
-      order += "ethernet enp0s31f6"
-      order += "wireless wlp1s0"
-      order += "battery 0"
-      order += "load"
-      #order += "cpu_temperature 0"
-      order += "memory"
-      order += "time"
-      order += "tztime utc"
-
-      wireless wlp1s0 {
-          format_up = "[W] %essid %frequency %quality %ip"
-          format_down = "[W]"
-          format_quality = "%d%%"
-      }
-
-      ethernet enp0s31f6 {
-          format_up = "[E] %ip"
-          format_down = "[E]"
-      }
-
-      battery 0 {
-          format = "[B] %status %percentage"
-          format_down = "[B]"
-          low_threshold = 20
-          status_chr = "+"
-          status_bat = "-"
-          status_unk = "?"
-          status_full = "~"
-          status_idle = "@"
-          format_percentage = "%.00f%s"
-          last_full_capacity = true
-      }
-
-      load {
-          format = "[C] %1min"
-          #separator = false
-          #separator_block_width = 0
-      }
-      cpu_temperature 0 {
-          format = " %degrees°C"
-          path = "/sys/devices/platform/coretemp.0/hwmon/hwmon5/temp1_input"
-      }
-
-      memory {
-          format = "[M] %used %percentage_used"
-          decimals = 2
-      }
-
-      time {
-          format = "%a %m/%d %H:%M:%S %Z"
-          separator = false
-          separator_block_width = 0
-      }
-      tztime utc {
-          format = " %m/%d %H:%M:%S %Z"
-          timezone = "Etc/UTC"
-          hide_if_equals_localtime = true
-          separator = false
-      }
-
-      volume master {
-          format = "[V] %volume"
-          format_muted = "[V] %volume M"
-      }
-    '';
 
     home.sessionVariables = {
       # XCURSOR_SIZE = builtins.toString config.home.pointerCursor.size;

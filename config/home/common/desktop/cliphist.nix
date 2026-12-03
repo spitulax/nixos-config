@@ -19,22 +19,24 @@ in
           Unit = {
             Description = "Clipboard history manager for Wayland";
             After = "graphical-session.target";
+            PartOf = "graphical-session.target";
             Before = "wipe-cliphist.timer";
             Wants = "wipe-cliphist.timer";
           };
           Service = {
             Type = "exec";
             ExecStart = "${pkgs.wl-clipboard}/bin/wl-paste --watch ${lib.getExe package} store";
-            Restart = "on-failure";
-            Slice = "app-graphical.slice";
+            Restart = "always";
+            Slice = "background.slice";
           };
           Install.WantedBy = [ "graphical-session.target" ];
         };
         wipe-cliphist = {
           Unit.Description = "Wipe cliphist database";
           Service = {
-            Type = "simple";
+            Type = "oneshot";
             ExecStart = "${lib.getExe package} wipe";
+            Slice = "background.slice";
           };
         };
       };
