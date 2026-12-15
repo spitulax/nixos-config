@@ -124,20 +124,6 @@ let
       ];
     };
 
-    javascript = {
-      desc = "JavaScript and TypeScript";
-      pkgs = [
-        deno
-        typescript-language-server
-        vue-language-server
-      ];
-    };
-
-    javascript-config = {
-      desc = "JavaScript and TypeScript (configuration only)";
-      default = true;
-    };
-
     lua = {
       desc = "Lua";
       pkgs = [
@@ -185,6 +171,17 @@ let
       ];
     };
 
+    php = {
+      desc = "PHP";
+      pkgs = [
+        php
+        intelephense
+        mago
+        composer
+        laravel
+      ];
+    };
+
     python = {
       desc = "Python";
       pkgs = [
@@ -211,22 +208,26 @@ let
       default = true;
     };
 
-    php = {
-      desc = "PHP";
-      pkgs = [
-        php
-        intelephense
-        mago
-        composer
-        laravel
-      ];
-    };
-
     text = {
       desc = "Text";
       pkgs = [
         # prettier
       ];
+    };
+
+    web = {
+      desc = "Web stuff (HTML, CSS, Javascript/Typescript)";
+      pkgs = [
+        deno
+        typescript-language-server
+        vue-language-server
+        vscode-langservers-extracted
+      ];
+    };
+
+    web-config = {
+      desc = "Web stuff (configuration only)";
+      default = true;
     };
 
     misc = {
@@ -289,21 +290,6 @@ in
       home.sessionVariables.GOPATH = "${config.xdg.dataHome}/go";
     })
 
-    (mkIf cfg.javascript.enable {
-      programs.neovim.extraWrapperArgs = [
-        "--set"
-        "VUE_LS_PATH"
-        "${pkgs.vue-language-server}"
-      ];
-    })
-
-    (mkIf cfg.javascript-config.enable {
-      home = rec {
-        sessionVariables.DENO_INSTALL_ROOT = "${config.xdg.dataHome}/deno";
-        sessionPath = [ "${sessionVariables.DENO_INSTALL_ROOT}/bin" ];
-      };
-    })
-
     (mkIf cfg.rust-config.enable {
       home = rec {
         sessionVariables.CARGO_HOME = "${config.xdg.dataHome}/cargo";
@@ -316,6 +302,21 @@ in
           inherits = "release"
           debug = "line-tables-only"
         '';
+      };
+    })
+
+    (mkIf cfg.web.enable {
+      programs.neovim.extraWrapperArgs = [
+        "--set"
+        "VUE_LS_PATH"
+        "${pkgs.vue-language-server}"
+      ];
+    })
+
+    (mkIf cfg.web-config.enable {
+      home = rec {
+        sessionVariables.DENO_INSTALL_ROOT = "${config.xdg.dataHome}/deno";
+        sessionPath = [ "${sessionVariables.DENO_INSTALL_ROOT}/bin" ];
       };
     })
   ];

@@ -127,7 +127,7 @@ in
       text.enable = true;
       misc.enable = true;
       php.enable = true;
-      javascript.enable = true;
+      web.enable = true;
       flutter.enable = false;
       api.enable = true;
       devenv.enable = true;
