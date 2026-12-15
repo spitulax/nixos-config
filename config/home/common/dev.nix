@@ -225,7 +225,7 @@ let
     text = {
       desc = "Text";
       pkgs = [
-        prettier
+        # prettier
       ];
     };
 
