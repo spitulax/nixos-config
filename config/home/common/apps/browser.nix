@@ -23,6 +23,7 @@ let
       { id = "mnjggcdmjocbbbhaepdhchncahnbgone"; } # SponsorBlock for YouTube
       { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden Password Manager
       { id = "enamippconapkdmgfgjchkhakpfinmaj"; } # DeArrow
+      { id = "khncfooichmfjbepaaaebmommgaepoid"; } # Unhook
     ];
   };
 in
