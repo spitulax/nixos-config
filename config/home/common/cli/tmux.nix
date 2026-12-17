@@ -5,11 +5,11 @@
 }:
 let
   tmuxs = pkgs.writeShellScriptBin "tmuxs" ''
-    SOCK=$(upfind . -name .tmux* 2>/dev/null)
-    SOCKNAME=".tmux_$(pwd | rev | cut -d'/' -f1 | rev)"
+    SOCK="$(upfind . -name '.tmux*' 2>/dev/null)"
     if [ -n "$SOCK" ]; then
-        tmux -S "$SOCK" "$@"
+        tmux -S "$(realpath "$SOCK")" "$@"
     else
+        SOCKNAME=$(realpath ".tmux_$(pwd | rev | cut -d'/' -f1 | rev)")
         echo "Creating $SOCKNAME"
         tmux -S "$SOCKNAME" "$@"
     fi

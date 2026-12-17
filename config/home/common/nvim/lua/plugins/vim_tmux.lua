@@ -10,6 +10,7 @@ return {
             "TmuxNavigateUp",
             "TmuxNavigateRight",
             "TmuxNavigatePrevious",
+            "TmuxNavigatorProcessList",
         },
     },
 
