@@ -13,7 +13,6 @@
       libvdpau-va-gl
     ];
     environment.systemPackages = with pkgs; [
-      nvtopPackages.intel
       intel-gpu-tools
       libva-utils
       vdpauinfo

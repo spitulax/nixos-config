@@ -18,7 +18,6 @@ in
       defaultPrograms = {
         editor = "nvim";
         terminal = "kitty";
-        browser = "brave";
         fileManager = "dolphin";
       };
     };
@@ -26,7 +25,10 @@ in
     apps = {
       anki.enable = false;
       art.enable = true;
-      browser.brave = true;
+      browser = {
+        vivaldi = true;
+        chromeExecutable = "vivaldi";
+      };
       dolphin.enable = true;
       entries.enable = true;
       kitty.enable = true;

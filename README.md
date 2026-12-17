@@ -119,7 +119,7 @@ Here are some of the programs configured in this repo.
 
 #### GUI Apps
 
-- **Browser**: [Brave]
+- **Browser**: [Vivaldi]
 - **Screen Recording**: [OBS]
 - **Password Manager**: [Bitwarden]
 - **File Manager**: [Dolphin]
@@ -165,7 +165,7 @@ Dotfiles by other people that massively helped my Nix journey.
 [Fish]: https://github.com/fish-shell/fish-shell
 [Starship]: https://github.com/starship/starship
 [Btop]: https://github.com/aristocratos/btop
-[Brave]: https://brave.com/
+[Vivaldi]: https://vivaldi.com/
 [OBS]: https://obsproject.com/
 [Bitwarden]: https://bitwarden.com/
 [Neovim]: https://github.com/neovim/neovim

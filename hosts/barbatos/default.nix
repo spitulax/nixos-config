@@ -1,4 +1,5 @@
 { inputs
+, pkgs
 , ...
 }: {
   imports = with inputs; [
@@ -21,11 +22,10 @@
         cjkFonts = true;
         nerdFonts = true;
         notoFonts = true;
-        # ISSUE: The font looks wonky (specifically) on Brave
-        # defaultFonts.sansSerif = [{
-        #   name = "Fira Sans";
-        #   package = pkgs.fira;
-        # }];
+        defaultFonts.sansSerif = [{
+          name = "Fira Sans";
+          package = pkgs.fira;
+        }];
       };
     };
 
