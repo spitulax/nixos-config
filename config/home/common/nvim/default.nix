@@ -26,6 +26,14 @@ in
         lua51Packages.luarocks-nix
         gcc # C compiler is needed to install treesitter parsers
       ];
+      plugins = [
+        # for danielfalk/smart-open.nvim
+        {
+          type = "viml";
+          plugin = pkgs.vimPlugins.sqlite-lua;
+          config = "let g:sqlite_clib_path = '${pkgs.sqlite.out}/lib/libsqlite3.so'";
+        }
+      ];
       # extraPython3Packages = ps: with ps; [
       #   pynvim
       # ];

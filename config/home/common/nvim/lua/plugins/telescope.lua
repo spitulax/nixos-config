@@ -10,8 +10,20 @@ return {
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
             "AckslD/nvim-neoclip.lua",
+            {
+                "danielfalk/smart-open.nvim",
+                branch = "0.3.x",
+                dependencies = {
+                    "kkharji/sqlite.lua",
+                },
+            },
         },
     },
+
+    config = function(_, opts)
+        utils.setup("telescope", opts)
+        require("telescope").load_extension("smart_open")
+    end,
 
     opts = function()
         return {
@@ -59,17 +71,22 @@ return {
                     {
                         desc = "Find files",
                         lhs = "<leader>o",
-                        rhs = "<cmd>Telescope find_files<cr>",
-                    },
-                    {
-                        desc = "Find files in specified directory",
-                        lhs = "<leader>fe",
+                        -- rhs = "<cmd>Telescope find_files<cr>",
                         rhs = function()
-                            utils.prompt_callback("Find files in", "file", function(input)
-                                vim.cmd("Telescope find_files cwd=" .. input)
-                            end)
+                            require("telescope").extensions.smart_open.smart_open({
+                                cwd_only = true,
+                            })
                         end,
                     },
+                    -- {
+                    --     desc = "Find files in specified directory",
+                    --     lhs = "<leader>fe",
+                    --     rhs = function()
+                    --         utils.prompt_callback("Find files in", "file", function(input)
+                    --             vim.cmd("Telescope find_files cwd=" .. input)
+                    --         end)
+                    --     end,
+                    -- },
                     {
                         desc = "Find buffers",
                         lhs = "<C-b>",
