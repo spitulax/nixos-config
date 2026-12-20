@@ -4,7 +4,7 @@
 , ...
 }:
 let
-  cfg = config.configs.desktop.volume;
+  cfg = config.configs.desktop.wmEnvironment;
 
   script = pkgs.writeShellScriptBin "volume" ''
     getVolume () {
@@ -58,10 +58,6 @@ let
   '';
 in
 {
-  options.configs.desktop.volume = {
-    enable = lib.mkEnableOption "volume control (wpctl)";
-  };
-
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       wireplumber

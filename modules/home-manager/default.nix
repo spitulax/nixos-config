@@ -1,5 +1,4 @@
-{ myLib }:
 {
-  keymapper = import ./keymapper.nix;
-  # webApps = import ./webApps.nix;
+  keymapper = ./keymapper.nix;
+  # webApps = ./webApps.nix;
 }

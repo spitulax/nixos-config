@@ -4,13 +4,11 @@
 , ...
 }:
 let
-  cfg = config.configs.desktop.mako;
+  cfg = config.configs.desktop.wmEnvironment;
+
+  package = pkgs.mako;
 in
 {
-  options.configs.desktop.mako = {
-    enable = lib.mkEnableOption "Mako notification daemon";
-  };
-
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       libnotify
@@ -18,6 +16,7 @@ in
 
     services.mako = {
       enable = true;
+      inherit package;
 
       # TODO: Global theming
       settings = {
@@ -86,6 +85,23 @@ in
           border-color = "#c4a7e7";
         };
       };
+    };
+
+    systemd.user.services.mako = {
+      Unit = {
+        Description = "Lightweight Wayland notification daemon";
+        Documentation = "man:mako(1)";
+        PartOf = lib.mkForce cfg.sessionTargets;
+        After = lib.mkForce cfg.sessionTargets;
+      };
+      Service = {
+        Type = "dbus";
+        BusName = "org.freedesktop.Notifications";
+        ExecCondition = "/bin/sh -c '[ -n \"$WAYLAND_DISPLAY\" ]'";
+        ExecStart = "${package}/bin/mako";
+        ExecReload = "${package}/bin/makoctl reload";
+      };
+      Install.WantedBy = lib.mkForce cfg.sessionTargets;
     };
   };
 }

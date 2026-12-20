@@ -11,23 +11,16 @@ in
     # ./hyprland
     # ./hyprlock
     # ./hyprswitch
-    ./mako
     # ./rofi
     ./sway
     # ./tofi
     # ./waybar
-    ./brightness.nix
-    ./cliphist.nix
+    ./wm-environment
     ./easyeffects.nix
-    ./gammastep.nix
     ./gtk.nix
     ./kvantum.nix
-    ./polkit-agent.nix
     ./qt.nix
-    ./screenshot.nix
     # ./udiskie.nix
-    ./volume.nix
-    ./warn-low-battery.nix
   ];
 
   options.configs.desktop = {

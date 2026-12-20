@@ -10,7 +10,6 @@ let
     mkEnableOption
     mkOption
     types
-    mkDefault
     ;
 
   inherit (config.configs.env) defaultPrograms;
@@ -44,8 +43,6 @@ in
   imports = [
     ./i3status.nix
     ./swaypaper.nix
-    ./tofi.nix
-    ./xdg-desktop-portal.nix
   ];
 
   options.configs.desktop.sway = {
@@ -80,19 +77,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    configs.desktop = {
-      cliphist.enable = mkDefault true;
-      gammastep.enable = mkDefault true;
-      screenshot.enable = mkDefault true;
-      brightness.enable = mkDefault true;
-      volume.enable = mkDefault true;
-      mako.enable = mkDefault true;
-      polkitAgent.enable = mkDefault true;
+    configs.desktop.wmEnvironment = {
+      enable = true;
+      sessionTargets = [ "sway-session.target" ];
     };
 
     home.packages = with pkgs; [
-      hyprpicker
-      hyprpolkitagent
       swaylock
     ];
 
@@ -118,6 +108,12 @@ in
           mod = "Mod4";
         in
         {
+          startup = [
+            {
+              command = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY GNOME_KEYRING_CONTROL";
+              always = true;
+            }
+          ];
           output = cfg.monitor;
           modifier = mod;
           inherit (defaultPrograms) terminal;
@@ -333,7 +329,7 @@ in
 
     home.sessionVariables = {
       # XCURSOR_SIZE = builtins.toString config.home.pointerCursor.size;
-      QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
+      # QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
       #   NIXOS_OZONE_WL = "1";
       #   _JAVA_AWT_WM_NONREPARENTING = "1";
       #   QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";

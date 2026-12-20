@@ -4,7 +4,7 @@
 , ...
 }:
 let
-  cfg = config.configs.desktop.warn-low-battery;
+  cfg = config.configs.desktop.wmEnvironment;
 
   # NOTREALLYIMPORTANT: BAT0 is harcoded
   script = ''
@@ -23,14 +23,12 @@ let
   unitScript = pkgs.makeUnitScript "warn-low-battery" script;
 in
 {
-  options.configs.desktop.warn-low-battery.enable = lib.mkEnableOption "warning on low battery with notification daemon";
-
   config = lib.mkIf cfg.enable {
     systemd.user.services.warn-low-battery = {
       Unit = {
         Description = "Warns user when the battery reaches `services.upower.percentageLow` with `notify-send`";
-        After = "graphical-session.target";
-        PartOf = "graphical-session.target";
+        After = cfg.sessionTargets;
+        PartOf = cfg.sessionTargets;
       };
       Service = {
         Type = "exec";
@@ -38,7 +36,7 @@ in
         Restart = "always";
         Slice = "background.slice";
       };
-      Install.WantedBy = [ "graphical-session.target" ];
+      Install.WantedBy = cfg.sessionTargets;
     };
   };
 }

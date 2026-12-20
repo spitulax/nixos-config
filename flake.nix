@@ -127,8 +127,8 @@
 
       # Modules
       nixosConfigModule = ./config/nixos;
-      nixosModules = import ./modules/nixos { inherit myLib; };
-      homeManagerModules = import ./modules/home-manager { inherit myLib; };
+      nixosModules = import ./modules/nixos;
+      homeManagerModules = import ./modules/home-manager;
 
       # Configs
       inherit (configs)

@@ -4,7 +4,7 @@
 , ...
 }:
 let
-  cfg = config.configs.desktop.brightness;
+  cfg = config.configs.desktop.wmEnvironment;
 
   script = pkgs.writeShellScriptBin "brightness" ''
     get () {
@@ -39,10 +39,6 @@ let
   '';
 in
 {
-  options.configs.desktop.brightness = {
-    enable = lib.mkEnableOption "brightness control (brightnessctl)";
-  };
-
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       brightnessctl

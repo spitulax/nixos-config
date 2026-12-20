@@ -4,13 +4,11 @@
 , ...
 }:
 let
-  cfg = config.configs.desktop.cliphist;
+  cfg = config.configs.desktop.wmEnvironment;
 
   package = pkgs.cliphist;
 in
 {
-  options.configs.desktop.cliphist.enable = lib.mkEnableOption "cliphist";
-
   config = lib.mkIf cfg.enable {
     home.packages = [ package ];
     systemd.user = {
@@ -18,8 +16,8 @@ in
         cliphist = {
           Unit = {
             Description = "Clipboard history manager for Wayland";
-            After = "graphical-session.target";
-            PartOf = "graphical-session.target";
+            After = cfg.sessionTargets;
+            PartOf = cfg.sessionTargets;
             Before = "wipe-cliphist.timer";
             Wants = "wipe-cliphist.timer";
           };
@@ -29,7 +27,7 @@ in
             Restart = "always";
             Slice = "background.slice";
           };
-          Install.WantedBy = [ "graphical-session.target" ];
+          Install.WantedBy = cfg.sessionTargets;
         };
         wipe-cliphist = {
           Unit.Description = "Wipe cliphist database";
