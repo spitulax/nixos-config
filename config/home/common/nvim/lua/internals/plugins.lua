@@ -1,7 +1,7 @@
 local utils = require("utils")
 
 ---@return LazyPluginSpec[]
-local specs = require("extra_plugins")
+local specs = {}
 
 for k, v in pairs(utils.plugin_configs()) do
     if v.disable then

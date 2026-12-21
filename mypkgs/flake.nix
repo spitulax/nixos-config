@@ -5,6 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # TODO: This solution is a hack before we can override inputs with `builtins.getFlake`
+    # https://github.com/NixOS/nix/pull/11952
 
     crt = {
       url = "github:spitulax/crt";

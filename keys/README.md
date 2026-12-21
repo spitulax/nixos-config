@@ -12,9 +12,9 @@ A pair of SSH public keys (rsa and ed25519) are needed if `config.configs.openss
 
 The user has both ed25519 and rsa keys. The rsa key should be password protected, the ed25519 key
 should not. Put the public keys at `/keys/users/<username>/ssh-rsa.pub` and
-`/keys/users/<username>/ssh-ed25519.pub`. This is mandatory.
+`/keys/users/<username>/ssh-ed25519.pub`. This is required.
 
 ## GPG
 
-[This module](../config/home/common/gpg.nix) needs a public GPG key at
-`/keys/users/<username>/gpg1.asc`.
+[`configs.gpg.enable` Home Manager option](../config/home/common/gpg.nix) needs a public GPG key at
+`/keys/users/<username>/gpg1.asc` if it is enabled for a user from any host.

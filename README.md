@@ -5,66 +5,69 @@ here, feel free!
 
 ## Structure
 
-This is my first attempt at centralizing NixOS configuration. This repo starts out humbly before
-gradually turning into a mess. The current structure emerged slowly from me trying to refactor parts
-of the config one at a time and from old structure that's stuck from the dawn of this repo, so there
-was no planned structuring but I'm happy with this (for now).
+This is my first attempt at centralizing NixOS configuration. This repo starts out humble before
+gradually turning into an over-engineered mess because I had too many ideas and too many free time
+to implement them. The current structure emerged slowly from me trying to refactor parts of the
+config one at a time and from old structure that's stuck from the dawn of this repo, so there was no
+planned structuring but I'm happy with this (for now).
 
 - [`assets/`](./assets): Images needed for the config
-- [`config/`](./config): See [here](./config/README.md)
-- [`flake/`](./flake): See [here](./flake/README.md)
-- [`helper/`](./helper): Helper script. Don't ask why it's written in Go.
+- [`config/`](./config): Config modules
+- [`flake/`](./flake): Stuff for [`flake.nix`](./flake.nix)
+- [`helper/`](./helper): Helper "script" (actually a Go program)
 - [`hosts/`](./hosts): Host-specific configs
-- [`keys/`](./keys): See [here](./keys/README.md)
-- [`lib/`](./lib): Helper functions (imported as `myLib` to flake)
-- [`modules/`](./modules): See [here](./modules/README.md)
-- [`mypkgs/`](./mypkgs): See [here](./mypkgs/README.md)
+- [`keys/`](./keys): Public keys
+- [`lib/`](./lib): Helper functions (imported as `myLib` to the flake)
+- [`modules/`](./modules): Optional importable modules
+- [`mypkgs/`](./mypkgs): User-defined packages
 - [`overlays/`](./overlays): Nix overlays (imported to flake)
-- [`secrets/`](./secrets): See [here](./secrets/README.md)
-- [`users/`](./users): See [here](./users/README.md)
+- [`secrets/`](./secrets): sops secrets
+- [`users/`](./users): User-host config
 - [`flake.nix`](./flake.nix): The root of this entire repo
 - [`default.nix`](./default.nix): Mostly there so I can use `lib/` from REPL
-- [`Makefile`](./Makefile): Command shortener, e.g. `make nixos` for building NixOS configs,
-  `make home` for building Home Manager configs, etc.
+- [`help`](./help): Shortcut to the helper script
 
 ## REPL Tricks
 
-Adding something to the flake's output means that it will be easily accessible from Nix REPL. The
-idea is that the REPL is the best place to just quickly test the configs. So I've added some things
-to the flake's output for easy access and also I've made so that if you load this flake in Nix REPL,
-configurations declared in `./flake/configs.nix` are easily accessible by using `nixos-<hostname>`
-for NixOS configs or `home-<username>-<hostname>` for Home Manager configs. This makes searching for
-options and debugging much more convenient.
-
-## Running Helper Script
-
-Simply run `./help`.
+Adding something to the flake output means that it will be easily accessible from Nix REPL. The idea
+is that the REPL is the best place to just quickly inspect configs. So I've added some things to the
+flake output for easy access and also I've made it so that if you load this flake in the REPL,
+configurations declared in [`/flake/configs.nix`](./flake/configs.nix) are easily accessible by
+using `nixos-<hostname>` for NixOS configs or `home-<username>-<hostname>` for Home Manager configs.
+This makes searching for options and debugging much more convenient.
 
 ## Configuration Scheme
 
 Configurations can be defined modularly. That is, to add a config, instead of defining it directly
-for a specific host or user, define an option which enables said config. With this, to enable the
-config in a host or user, simply enable the option.
+for a specific host or user, define an option which enables said config. With this, to apply the
+config in a host or user, simply add a line that enables the option.
 
-The options should live inside [`/config/`](./config) and the host and user specific configs should
-live inside [`/hosts/`](./hosts) and [`/users/`](./users) respectively. Note that user specific
-configs require you to specify for which host are they for. To define a host-agnostic user config,
-add the options to `/config/home/<username>` and enable them explicitly on desired hosts, or make
-the option enabled by default.
+### Usage
+
+Define the options inside [`/config/nixos`](./config/nixos) for NixOS config or
+[`/config/home`](./config/home) for Home Manager config
+([`/config/home/common`](./config/home/common) for all users or `/config/home/<username>` for a
+specific one).
+
+Enable the option from `/hosts/<hostname>` for NixOS config or `/users/<username>_<hostname>` for
+Home Manager config.
 
 If the hosts and users are defined using the method described over the next sections, modules inside
-[`/config/`](./config) should be automatically imported for use in [`/hosts/`](./hosts) and
-[`/users/`](./users).
+[`/config/`](./config) should be automatically imported for use in `/hosts/` and `/users/`.
+
+For details, see [adding options](./config/README.md#adding-options),
+[configuring hosts](./hosts/README.md#configuring) and
+[configuring Home Manager](./users/README.md#configuring).
 
 ## NixOS Config
 
-### Adding host config
+### Adding a host
 
 In [`/flake/configs.nix`](./flake/configs.nix), add an attribute to `nixosConfigurations` using
-`myLib.nixosConfig`. The attribute name is the hostname and the config module for the host is
-located in `hosts/<hostname>` directory. Also see the function documentation
-[here](./lib/extra.nix). You can add users to the host from the `users` attribute set. See
-[here](./hosts/barbatos/default.nix) for an example of host config module.
+`myLib.nixosConfig` function. The attribute name is the hostname and the config module for the host
+is automatically located in `hosts/<hostname>` directory. You can add users for the host with the
+`users` attribute set. See the file itself for examples. See [here](./hosts/barbatos/default.nix)
+for an example of a host config.
 
 #### SSH Keys
 
@@ -72,57 +75,31 @@ Add a pair of SSH public keys (rsa and ed25519) if `config.configs.openssh.addHo
 The rsa key should be password protected, the ed25519 key should not. Put the public keys at
 `/keys/hosts/<hostname>/ssh-rsa.pub` and `/keys/hosts/<hostname>/ssh-ed25519.pub`.
 
-### Host config module
-
-You can use the modules in [`/config/nixos/`](./config/nixos). It makes the config easily
-customisable with pre-defined options. If something needs to be adjusted for a single host put the
-module inside the `hosts/<hostname>` directory and adjust the needed options like usual.
-
-### Adding `nixosConfigModule` options
-
-See [here](./config/README.md#adding-an-option).
-
 ## Home Manager Config
 
 ### Adding a user
 
 A user also means a Home Manager config/profile. One Home Manager user/config can be used for
 multiple hosts. To add it, add an attribute to [`/flake/users.nix`](./flake/users.nix) using
-`myLib.mkUser`. The user config defines common configuration that is the same for a user across all
-hosts, and if the user is added to a host by `myLib.nixosConfig` (see [here](#adding-host-config))
-it will be automatically enabled for that host. Also see the function documentation
-[here](./lib/extra.nix).
+`myLib.mkUser` function. It automatically defines common configuration that is the same for the user
+across all hosts, and if the user is added to a host by `myLib.nixosConfig` (see
+[here](#adding-a-host)) it will be automatically enabled for that host.
+
+To utilize the [REPL trick](#repl-tricks) and to export the configurations to the flake output, add
+an attribute to `homeConfigurations` in [`/flake/configs.nix`](./flake/configs.nix) using
+`myLib.homeManagerConfig` function. The name of the attribute should be `<username>@<hostname>`. The
+module for each declared combination of user and host is located in `users/<username>_<hostname>`
+directory.
 
 #### SSH Keys
 
 Add a pair of SSH public keys (rsa and ed25519). The rsa key should be password protected, the
 ed25519 key should not. Put the public keys at `/keys/users/<username>/ssh-rsa.pub` and
-`/keys/users/<username>/ssh-ed25519.pub`. This is mandatory.
-
-### Adding a user-host config
-
-Adding a user-host config manually is not necessary for the user configuration to apply to the host.
-But they are used to import the configuration to the REPL, see [here](#repl-tricks).
-
-In [`/flake/configs.nix`](./flake/configs.nix), add an attribute to `homeConfigurations` using
-`myLib.homeManagerConfig` (see the function documentation [here](./lib/extra.nix)). The name of the
-attribute should be `<username>@<hostname>`. The module for each declared combination of user and
-host is located in `users/<username>_<hostname>` directory. See [here](./users/README.md) for
-details.
-
-### User config module
-
-Just like [NixOS config module](#nixos-config), user config module is just like any regular
-home-manager module. But the `users` attribute set provides a Home Manager module to simplify
-customisation just like what `nixosConfigModule` does.
-
-### Configuring home-manager for a user in a host
-
-See [here](./config/README.md#adding-an-option).
+`/keys/users/<username>/ssh-ed25519.pub`. This is required.
 
 ## Components
 
-Here are some of the programs configured in this repo.
+Programs, fonts or themes that I currently use. May be outdated.
 
 #### Desktop
 
@@ -133,7 +110,7 @@ Here are some of the programs configured in this repo.
 
 - **Terminal Emulator**: [Kitty]
 - **Terminal Multiplexer**: [Tmux]
-- **Shell**: [Fish] [(details)](./config/home/bintang/cli/fish/README.md)
+- **Shell**: [Fish] [(details)](./config/home/common/cli/fish)
 - **Shell Prompt**: [Starship]
 - **Resource Monitoring**: [Btop]
 
@@ -151,8 +128,8 @@ Here are some of the programs configured in this repo.
 
 #### Development
 
-- **Text Editor**: [Neovim] [(details)](./config/home/bintang/nvim/README.md)
-- **Some toolings**: [(details)](./config/home/bintang/dev.nix)
+- **Text Editor**: [Neovim] [(details)](./config/home/common/nvim)
+- **Toolings**: [(details)](./config/home/common/dev.nix)
 
 #### Misc
 

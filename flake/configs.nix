@@ -15,7 +15,7 @@
 
   # Home configs
   # The actual config is set in `users` argument of `myLib.nixosConfig`.
-  # Configurations here is only for easy access through the REPL.
+  # This is to export the configurations to the flake output.
   homeConfigurations = {
     # Personal laptop
     "bintang@barbatos" = myLib.homeManagerConfig {

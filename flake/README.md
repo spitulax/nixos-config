@@ -1,23 +1,24 @@
 # Flake
 
-Stuff to be imported by [`flake.nix`](../flake.nix) (probably needs a better name).
+Stuff to be imported by [`/flake.nix`](../flake.nix).
 
 ## [`configs.nix`](./configs.nix)
 
-Declaration of configs. Use `nixosConfig` and `homeManagerConfig` from `myLib` to define NixOS
-configs and home-manager configs respectively.
+Declaration of configs. Use `myLib.nixosConfig` and `myLib.homeManagerConfig` functions to define
+NixOS configs and Home Manager configs respectively.
 
-NixOS configs' attribute names are the hostnames. The config modules are located in
-[`/hosts/`](../hosts).
+NixOS configs' attribute names should be the hostnames. The config module is automatically searched
+from `/hosts/<hostname>`.
 
-Home Manager configs' attribute names are "\<username\>@\<hostname\>". The config modules are
-located in [`/users/`](../users) one for each combination of users and host systems.
+Home Manager configs' attribute names should be `<username>@<hostname>`. The config module is
+automatically searched from located in `/users/<username>_<hostname>` one for each combination of
+users and host systems.
 
 ## [`users.nix`](./users.nix)
 
-Declaration of users. Use `mkUser` from `myLib` to define users.
+Declaration of users. Use `myLib.mkUser` function to define users.
 
 ## [`vars.nix`](./flake/vars.nix)
 
-Variables that are shared with configs, modules, etc. so they are declared in flake to make them
+Variables that are shared by configs, modules, etc. so they are declared in the flake to make them
 globally accessible.

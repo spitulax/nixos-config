@@ -27,7 +27,7 @@ rec {
   odin-git = ignore (callPackage ./odin-git { });
   odin-nightly = ignore (callPackage ./odin-nightly { });
   ols = ignore (callPackage ./ols { odin = odin-git; });
-  # FIXME: Broken update
+  # Broken update
   osu-lazer = unmaintain (uncache (callPackage ./osu-lazer { }));
   pasteme = getByName "pasteme";
   rose-pine-tmux = callPackage ./rose-pine-tmux { };

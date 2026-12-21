@@ -98,13 +98,6 @@ function __get_help \
   commandline -f repaint
 end
 
-function __prev_command \
--d "write the previous command to the prompt"
-  __delete_prompt
-  commandline -t $history[1]
-  commandline -f repaint
-end
-
 ######
 
 ### KEYBINDINGS ###
@@ -120,7 +113,6 @@ bind alt-shift-j "__run_cmdline jobs"
 bind ctrl-q 'pkill .wl-copy; exit'
 bind ctrl-c __delete_prompt
 bind alt-shift-p "__run_from_prompt -p '\$prompt &| $(eval __fish_anypager)'"
-bind alt-shift-a __prev_command
 bind alt-t "__run_from_prompt -t 'builtin type \$prompt'"
 bind alt-q __get_help
 
