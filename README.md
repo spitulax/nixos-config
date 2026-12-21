@@ -104,7 +104,7 @@ Programs, fonts or themes that I currently use. May be outdated.
 #### Desktop
 
 - **Display Manager**: None
-- **Window Manager (Wayland)**: [Sway]
+- **Window Manager (Wayland)**: [Sway] and Plasma 6
 
 #### CLI Tools
 
