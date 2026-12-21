@@ -89,7 +89,7 @@ See [here](./config/README.md#adding-an-option).
 A user also means a Home Manager config/profile. One Home Manager user/config can be used for
 multiple hosts. To add it, add an attribute to [`/flake/users.nix`](./flake/users.nix) using
 `myLib.mkUser`. The user config defines common configuration that is the same for a user across all
-hosts, and if the user is added to a host by `myLib.nixosConfig` (see [here](.#adding-host-config))
+hosts, and if the user is added to a host by `myLib.nixosConfig` (see [here](#adding-host-config))
 it will be automatically enabled for that host. Also see the function documentation
 [here](./lib/extra.nix).
 
@@ -102,7 +102,7 @@ ed25519 key should not. Put the public keys at `/keys/users/<username>/ssh-rsa.p
 ### Adding a user-host config
 
 Adding a user-host config manually is not necessary for the user configuration to apply to the host.
-But they are used to import the configuration to the REPL, see [here](.#repl-tricks).
+But they are used to import the configuration to the REPL, see [here](#repl-tricks).
 
 In [`/flake/configs.nix`](./flake/configs.nix), add an attribute to `homeConfigurations` using
 `myLib.homeManagerConfig` (see the function documentation [here](./lib/extra.nix)). The name of the
