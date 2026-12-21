@@ -4,6 +4,8 @@
 , ...
 }:
 let
+  cfg = config.configs.desktop.wmEnvironment;
+
   extraConfig = {
     gtk-decoration-layout = ":menu";
   };
@@ -27,7 +29,7 @@ let
   };
 in
 {
-  config = lib.mkIf config.configs.desktop.enable {
+  config = lib.mkIf (cfg.enable && cfg.gtkConfig) {
     home.packages = with pkgs; [
       nwg-look
     ];

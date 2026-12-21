@@ -12,6 +12,9 @@ in
     ./brightness.nix
     ./cliphist.nix
     ./gammastep.nix
+    ./gtk.nix
+    ./kvantum.nix
+    ./qt.nix
     ./tofi.nix
     ./volume.nix
     ./warn-low-battery.nix
@@ -21,6 +24,7 @@ in
   options.configs.desktop.wmEnvironment = {
     enable = lib.mkEnableOption
       "additional programs for standalone window managers (assumed to be Wayland-based)";
+    gtkConfig = lib.mkEnableOption "GTK configuration, may conflict with desktop environment";
     sessionTargets = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       example = [ "sway-session.target" ];
@@ -39,5 +43,14 @@ in
 
     # May fix keyring not unlocked after boot.
     services.gnome-keyring.enable = lib.mkForce false;
+
+    home.pointerCursor = {
+      enable = true;
+      gtk.enable = true;
+      x11.enable = true;
+      package = pkgs.whitesur-cursors;
+      name = "WhiteSur-cursors";
+      size = 36;
+    };
   };
 }

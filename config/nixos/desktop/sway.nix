@@ -17,6 +17,8 @@
       wlr.enable = lib.mkForce false;
     };
 
+    configs.desktop.wmEnvironment = true;
+
     security.pam.services = {
       swaylock = { };
     };

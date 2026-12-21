@@ -84,6 +84,7 @@ in
 
     home.packages = with pkgs; [
       swaylock
+      papirus-icon-theme
     ];
 
     # TODO:
@@ -111,6 +112,10 @@ in
           startup = [
             {
               command = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY GNOME_KEYRING_CONTROL";
+              always = true;
+            }
+            {
+              command = "${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init";
               always = true;
             }
           ];
@@ -255,7 +260,7 @@ in
                 };
               };
               extraConfig = ''
-                icon_theme ${config.gtk.iconTheme.name}
+                icon_theme Papirus-Dark
               '';
             }
           ];

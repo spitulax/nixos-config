@@ -101,37 +101,51 @@ in
     , user
       # String :: The system's hostname.
     , hostname
+      # [String] :: NixOS specialisations.
+    , specialisations ? [ ]
     }:
     let
       homeManagerConfigModule = ../config/home/${user.username};
+      specialisationModule = name: ../users/${user.username}_${hostname}/specialisations/${name};
     in
-    inputs.home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
-      modules = [
-        commonHomeManagerModule
-      ] ++ lib.optionals
-        (lib.pathExists homeManagerConfigModule) [
-        homeManagerConfigModule
-      ] ++ [
-        (user.homeManagerModuleFor hostname)
-      ];
-      extraSpecialArgs = hmSpecialArgs;
+    inputs.home-manager.lib.homeManagerConfiguration
+      {
+        inherit pkgs;
+        modules = [
+          commonHomeManagerModule
+        ] ++ lib.optionals
+          (lib.pathExists homeManagerConfigModule) [
+          homeManagerConfigModule
+        ] ++ [
+          (user.homeManagerModuleFor hostname)
+        ] ++ map
+          (name: {
+            specialisation.${name}.configuration = specialisationModule name;
+          })
+          specialisations;
+        extraSpecialArgs = hmSpecialArgs;
+      } // {
+      _specialisations =
+        builtins.listToAttrs
+          (map
+            (name: lib.nameValuePair name (specialisationModule name))
+            specialisations);
     };
 
   /*
-    Generates a user. The user is managed by Home Manager.
+        Generates a user. The user is managed by Home Manager.
 
-    The user has both ed25519 and rsa keys.
-    The rsa key should be password protected, the ed25519 key should not.
-    Put the public keys at `/keys/users/<username>/ssh-rsa.pub` and `/keys/users/<username>/ssh-ed25519.pub`.
-    This is mandatory.
+        The user has both ed25519 and rsa keys.
+        The rsa key should be password protected, the ed25519 key should not.
+        Put the public keys at `/keys/users/<username>/ssh-rsa.pub` and `/keys/users/<username>/ssh-ed25519.pub`.
+        This is mandatory.
 
-    The user has their password in `/secrets/global/password.yaml`.
+        The user has their password in `/secrets/global/password.yaml`.
 
-    Used in `/flake/users`.
+        Used in `/flake/users`.
 
-    Type: AttrSet -> AttrSet
-  */
+        Type: AttrSet -> AttrSet
+      */
   mkUser =
     {
       # String :: The user's name or description.
@@ -154,7 +168,7 @@ in
         The "entry point" of home-manager config for a specified hostname.
         Imports the host-user config and some defaults.
         There should be no need to manually import the defaults.
-      */
+          */
       homeManagerModuleFor = hostname:
         { config
         , pkgs
@@ -209,7 +223,7 @@ in
       /*
         The module that would be imported to a NixOS system that has this user.
         The module defines necessary configuration to add the user to the system.
-      */
+          */
       nixosModule =
         { config
         , pkgs

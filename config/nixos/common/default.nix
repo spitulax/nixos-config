@@ -1,5 +1,4 @@
-{ config
-, pkgs
+{ pkgs
 , lib
 , ...
 }:
@@ -12,9 +11,7 @@
     ./security.nix
   ];
 
-  options.configs.common.enable = lib.mkEnableOption "common modules" // { default = true; };
-
-  config = lib.mkIf config.configs.common.enable {
+  config = {
     # Bootloader
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;

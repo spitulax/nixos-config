@@ -22,6 +22,10 @@
       user = users.bintang;
       hostname = "barbatos";
       pkgs = pkgsFor.x86_64-linux;
+      specialisations = [
+        "plasma6"
+        # "sway"
+      ];
     };
   };
 }

@@ -17,9 +17,6 @@ in
     # ./waybar
     ./wm-environment
     ./easyeffects.nix
-    ./gtk.nix
-    ./kvantum.nix
-    ./qt.nix
     # ./udiskie.nix
   ];
 
@@ -41,15 +38,6 @@ in
       playerctl
       dragon-drop # drag and drop
     ];
-
-    home.pointerCursor = {
-      enable = true;
-      gtk.enable = true;
-      x11.enable = true;
-      package = pkgs.whitesur-cursors;
-      name = "WhiteSur-cursors";
-      size = 36;
-    };
 
     services.playerctld.enable = true;
   };

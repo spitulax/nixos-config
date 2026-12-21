@@ -10,7 +10,7 @@ let
   };
 in
 {
-  config = lib.mkIf config.configs.desktop.enable {
+  config = lib.mkIf config.configs.desktop.wmEnvironment.enable {
     xdg.configFile = {
       "Kvantum/kvantum.kvconfig".text = ''
         [General]

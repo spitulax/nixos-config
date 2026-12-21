@@ -15,6 +15,8 @@
       "mysql"
       "dialout"
       "tty"
+      "video"
+      "render"
     ];
   };
 }

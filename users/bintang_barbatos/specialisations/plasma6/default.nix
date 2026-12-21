@@ -1,0 +1,3 @@
+{ ... }: {
+  configs.desktop.enable = true;
+}

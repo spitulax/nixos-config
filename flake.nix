@@ -61,6 +61,7 @@
       specialArgs = {
         inherit inputs;
         inherit (outputs) nixosModules homeManagerModules;
+        inherit homeSpecialisations;
         myLib = myLibBase;
       };
       myArgs = {
@@ -113,6 +114,12 @@
           (lib.mapAttrs
             (k: v: configs.homeConfigurations.${k}.config)
             configs.homeConfigurations));
+
+      # Allow access of specialisation-specific Home Manager configs from within NixOS config.
+      homeSpecialisations =
+        lib.mapAttrs
+          (_: v: v._specialisations)
+          configs.homeConfigurations;
     in
     {
       # Standard flake output

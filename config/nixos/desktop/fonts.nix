@@ -92,9 +92,10 @@ in
       fontconfig = {
         enable = true;
         defaultFonts =
-          mapAttrs
-            (_: v: map (x: x.name) v)
-            cfg.defaultFonts;
+          lib.mkForce
+            (mapAttrs
+              (_: v: map (x: x.name) v)
+              cfg.defaultFonts);
       };
 
       packages =

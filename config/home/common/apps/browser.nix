@@ -9,7 +9,7 @@ let
     enable = true;
     commandLineArgs =
       [
-        "--password-store=gnome"
+        "--password-store=kwallet6"
         "--profile-directory=Default"
         # "--gtk-version=4"
         # "--force-device-scale-factor=1.0" # without this sometimes tab bar gets unusually big at least on KDE Plasma Wayland

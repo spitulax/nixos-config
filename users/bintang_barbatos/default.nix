@@ -91,26 +91,6 @@ in
       moreutils.enable = true;
     };
 
-    desktop = {
-      enable = true;
-      # hyprland = {
-      #   enable = true;
-      #   monitor = "eDP-1,1920x1080@60,0x0,1";
-      # };
-      sway = {
-        enable = true;
-        monitor = {
-          "eDP-1" = {
-            mode = "1920x1080@60Hz";
-            pos = "0 0";
-            scale = "1";
-            allow_tearing = "yes";
-          };
-        };
-      };
-      easyeffects.enable = false;
-    };
-
     dev = {
       man.enable = true;
       cpp.enable = false;

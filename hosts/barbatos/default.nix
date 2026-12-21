@@ -1,5 +1,6 @@
 { inputs
 , pkgs
+, homeSpecialisations
 , ...
 }: {
   imports = with inputs; [
@@ -14,10 +15,6 @@
   configs = {
     desktop = {
       enable = true;
-      displayManager = false;
-      environments = {
-        sway = true;
-      };
       fonts = {
         cjkFonts = true;
         nerdFonts = true;
@@ -47,10 +44,6 @@
       waydroid = false;
     };
     warp.enable = false;
-    powerManager = {
-      enable = true;
-      program = "auto-cpufreq";
-    };
     hardware.intel.enable = true;
     sops.enable = true;
     perf.enable = true;
@@ -78,6 +71,28 @@
         igpu_desiredgov = "performance";
         igpu_power_threshold = -1;
       };
+    };
+  };
+
+  # Specialisations
+  specialisation = {
+    # Different specialisations to avoid possibilities of conflict
+    # sway.configuration = {
+    #   configs = {
+    #     desktop = {
+    #       displayManager = false;
+    #       environments.sway = true;
+    #     };
+    #     powerManager = {
+    #       enable = true;
+    #       program = "auto-cpufreq";
+    #     };
+    #   };
+    #   home-manager.users.bintang = homeSpecialisations."bintang@barbatos".sway;
+    # };
+    plasma6.configuration = {
+      configs.desktop.environments.plasma6 = true;
+      home-manager.users.bintang = homeSpecialisations."bintang@barbatos".plasma6;
     };
   };
 }

@@ -16,9 +16,7 @@ let
 in
 {
   options.configs.powerManager = {
-    enable = mkEnableOption "Power usage management" // {
-      default = true;
-    };
+    enable = mkEnableOption "Power usage management";
 
     program = mkOption {
       type = types.nullOr (types.enum [
