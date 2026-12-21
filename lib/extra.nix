@@ -5,9 +5,7 @@
 , ...
 }:
 let
-  commonHomeManagerModules = [
-    ../config/home/common
-  ];
+  commonHomeManagerModule = ../config/home/common;
 
   hmSpecialArgs = specialArgs // {
     hmLib = inputs.home-manager.lib;
@@ -75,7 +73,7 @@ in
         {
           home-manager = {
             extraSpecialArgs = hmSpecialArgs;
-            sharedModules = commonHomeManagerModules;
+            sharedModules = [ commonHomeManagerModule ];
             useGlobalPkgs = true;
           };
         }
@@ -99,18 +97,24 @@ in
     {
       # AttrSet :: Nixpkgs instance to be used throughout the system.
       pkgs
-      # String :: The username.
-    , username
+      # AttrSet :: The user in question. Defined in `/flake/users.nix`.
+    , user
       # String :: The system's hostname.
     , hostname
     }:
     let
-      config = ../users/${username}_${hostname};
+      homeManagerConfigModule = ../config/home/${user.username};
     in
     inputs.home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
-      modules = [ config ]
-        ++ commonHomeManagerModules;
+      modules = [
+        commonHomeManagerModule
+      ] ++ lib.optionals
+        (lib.pathExists homeManagerConfigModule) [
+        homeManagerConfigModule
+      ] ++ [
+        (user.homeManagerModuleFor hostname)
+      ];
       extraSpecialArgs = hmSpecialArgs;
     };
 
@@ -136,20 +140,22 @@ in
     , username
       # [String] :: Groups the user is part of.
     , extraGroups ? [ ]
-      # Bool: Use fish instead of bash as the default shell.
+      # Bool :: Use fish instead of bash as the default shell.
     , fishShell ? true
     }: rec {
+      inherit username;
+
       sshKeys = [
         ../keys/users/${username}/ssh-rsa.pub
         ../keys/users/${username}/ssh-ed25519.pub
       ];
 
       /*
-        The module may be defined in `/config/home/<username>` for this specific user.
-        The module imports `/config/home/common` so even though there's no module
-        defined specifically for this user, it still contains the common module.
+        The "entry point" of home-manager config for a specified hostname.
+        Imports the host-user config and some defaults.
+        There should be no need to manually import the defaults.
       */
-      homeManagerModule =
+      homeManagerModuleFor = hostname:
         { config
         , pkgs
         , ...
@@ -161,13 +167,10 @@ in
             ;
 
           cfg = config.configs;
-
-          homeManagerConfigModule = ../config/home/${username};
         in
         {
-          imports = lib.optionals
-            (lib.pathExists homeManagerConfigModule) [
-            homeManagerConfigModule
+          imports = [
+            ../users/${username}_${hostname}
           ];
 
           options.configs = {
@@ -210,10 +213,13 @@ in
       nixosModule =
         { config
         , pkgs
+        , lib
         , ...
         }:
         let
           inherit (config.configs) hostname;
+
+          homeManagerConfigModule = ../config/home/${username};
         in
         {
           assertions = [{
@@ -231,7 +237,14 @@ in
             hashedPasswordFile = config.sops.secrets."password-${username}".path;
           };
 
-          home-manager.users.${username} = import (../users + "/${username}_${hostname}");
+          home-manager = {
+            users.${username} = homeManagerModuleFor hostname;
+            sharedModules =
+              lib.optionals
+                (lib.pathExists homeManagerConfigModule) [
+                homeManagerConfigModule
+              ];
+          };
 
           sops.secrets."password-${username}" = {
             neededForUsers = true;

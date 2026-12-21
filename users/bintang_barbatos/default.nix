@@ -1,5 +1,4 @@
-{ users
-, pkgs
+{ pkgs
 , config
 , ...
 }:
@@ -7,10 +6,6 @@ let
   cfg = config.configs;
 in
 {
-  imports = [
-    users.bintang.homeManagerModule
-  ];
-
   configs = {
     env = {
       enable = true;

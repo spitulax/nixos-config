@@ -40,6 +40,22 @@ options and debugging much more convenient.
 
 Simply run `./help`.
 
+## Configuration Scheme
+
+Configurations can be defined modularly. That is, to add a config, instead of defining it directly
+for a specific host or user, define an option which enables said config. With this, to enable the
+config in a host or user, simply enable the option.
+
+The options should live inside [`/config/`](./config) and the host and user specific configs should
+live inside [`/hosts/`](./hosts) and [`/users/`](./users) respectively. Note that user specific
+configs require you to specify for which host are they for. To define a host-agnostic user config,
+add the options to `/config/home/<username>` and enable them explicitly on desired hosts, or make
+the option enabled by default.
+
+If the hosts and users are defined using the method described over the next sections, modules inside
+[`/config/`](./config) should be automatically imported for use in [`/hosts/`](./hosts) and
+[`/users/`](./users).
+
 ## NixOS Config
 
 ### Adding host config
@@ -47,7 +63,7 @@ Simply run `./help`.
 In [`/flake/configs.nix`](./flake/configs.nix), add an attribute to `nixosConfigurations` using
 `myLib.nixosConfig`. The attribute name is the hostname and the config module for the host is
 located in `hosts/<hostname>` directory. Also see the function documentation
-[here](./lib/extra.nix). You can add a user for the host from the `users` attribute set. See
+[here](./lib/extra.nix). You can add users to the host from the `users` attribute set. See
 [here](./hosts/barbatos/default.nix) for an example of host config module.
 
 #### SSH Keys
@@ -58,10 +74,9 @@ The rsa key should be password protected, the ed25519 key should not. Put the pu
 
 ### Host config module
 
-You can use the module in [`/hosts/`](./hosts) by importing `outputs.nixosConfigModule`. It makes
-the config easily customisable with pre-defined options. If something needs to be adjusted for a
-single host put the module inside the `hosts/<hostname>` directory and adjust the needed options
-like usual.
+You can use the modules in [`/config/nixos/`](./config/nixos). It makes the config easily
+customisable with pre-defined options. If something needs to be adjusted for a single host put the
+module inside the `hosts/<hostname>` directory and adjust the needed options like usual.
 
 ### Adding `nixosConfigModule` options
 
@@ -73,7 +88,10 @@ See [here](./config/README.md#adding-an-option).
 
 A user also means a Home Manager config/profile. One Home Manager user/config can be used for
 multiple hosts. To add it, add an attribute to [`/flake/users.nix`](./flake/users.nix) using
-`myLib.mkUser`. Also see the function documentation [here](./lib/extra.nix).
+`myLib.mkUser`. The user config defines common configuration that is the same for a user across all
+hosts, and if the user is added to a host by `myLib.nixosConfig` (see [here](.#adding-host-config))
+it will be automatically enabled for that host. Also see the function documentation
+[here](./lib/extra.nix).
 
 #### SSH Keys
 
@@ -81,7 +99,10 @@ Add a pair of SSH public keys (rsa and ed25519). The rsa key should be password 
 ed25519 key should not. Put the public keys at `/keys/users/<username>/ssh-rsa.pub` and
 `/keys/users/<username>/ssh-ed25519.pub`. This is mandatory.
 
-### Adding a user to a host
+### Adding a user-host config
+
+Adding a user-host config manually is not necessary for the user configuration to apply to the host.
+But they are used to import the configuration to the REPL, see [here](.#repl-tricks).
 
 In [`/flake/configs.nix`](./flake/configs.nix), add an attribute to `homeConfigurations` using
 `myLib.homeManagerConfig` (see the function documentation [here](./lib/extra.nix)). The name of the
@@ -93,10 +114,9 @@ details.
 
 Just like [NixOS config module](#nixos-config), user config module is just like any regular
 home-manager module. But the `users` attribute set provides a Home Manager module to simplify
-customisation just like what `nixosConfigModule` does. To use it, import
-`users.<username>.homeManagerModule`.
+customisation just like what `nixosConfigModule` does.
 
-### Adding `homeManagerModule` options
+### Configuring home-manager for a user in a host
 
 See [here](./config/README.md#adding-an-option).
 

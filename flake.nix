@@ -59,7 +59,7 @@
 
       # Use `specialArgs` if the value will be referenced in imports, otherwise prefer `myArgs`.
       specialArgs = {
-        inherit inputs users;
+        inherit inputs;
         inherit (outputs) nixosModules homeManagerModules;
         myLib = myLibBase;
       };

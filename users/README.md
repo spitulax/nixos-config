@@ -4,10 +4,11 @@
 
 ## Config
 
-The modules are used by `myLib.homeManagerConfig`. You may also want to import
-`users.<username>.homeManagerModule` to utilise the
-[Home Manager config module](../config/README.md#home-manager-config-module). See
-[here](./bintang_barbatos/default.nix) for an example of Home Manager config module.
+This directory contains the configuration for a user in a **specific** host. The configurations can
+utilize modules in [/config/home](../config/home), both the [common](../config/home/common) and the
+user-specific module.
+
+See [here](./bintang_barbatos/default.nix) for an example of Home Manager config module.
 
 ## Special Arguments
 
