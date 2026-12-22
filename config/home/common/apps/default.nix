@@ -69,6 +69,7 @@ in
     ./dolphin.nix
     ./entries.nix
     ./kitty.nix
+    ./metrolist.nix
     ./mime.nix
     ./mpv.nix
     ./obs.nix

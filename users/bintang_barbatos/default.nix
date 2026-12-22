@@ -56,6 +56,7 @@ in
       qgis.enable = false;
       qbittorrent.enable = true;
       discord.enable = true;
+      metrolist.enable = true;
     };
 
     cli = {

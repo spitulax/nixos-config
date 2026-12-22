@@ -1,0 +1,46 @@
+{ lib
+, appimageTools
+, glib-networking
+, makeWrapper
+, gitHubReleasePkg
+}:
+let
+  pkg' = gitHubReleasePkg {
+    owner = "MetrolistGroup";
+    repo = "Metrolist";
+    assetName = "metrolist-desktop-linux-x64-%V.AppImage";
+    dirname = "metrolist";
+  };
+
+  pname = "metrolist";
+  inherit (pkg') version src;
+  contents = appimageTools.extract { inherit pname version src; };
+in
+appimageTools.wrapType2 (pkg' // {
+  inherit pname;
+  nativeBuildInputs = [ makeWrapper ];
+  extraPkgs = pkgs: with pkgs; [
+    gtk3
+    webkitgtk_4_1
+    libsecret
+    dbus
+    glib-networking
+    pipewire
+  ];
+  profile = ''
+    export GIO_EXTRA_MODULES="${glib-networking}/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
+  '';
+  extraInstallCommands = ''
+    wrapProgram "$out/bin/metrolist" --set METROLIST_LAUNCHER "$out/bin/metrolist"
+    install -Dm644 ${contents}/*.desktop $out/share/applications/Metrolist.desktop
+    sed -i "s|^Exec=.*|Exec=$out/bin/metrolist %u|" $out/share/applications/Metrolist.desktop
+    install -Dm644 ${contents}/Metrolist.png $out/share/icons/hicolor/512x512/apps/Metrolist.png
+  '';
+  meta = {
+    description = "YouTube Music desktop client";
+    homepage = "https://github.com/MetrolistGroup/Metrolist";
+    license = lib.licenses.gpl3;
+    platforms = [ "x86_64-linux" ];
+    mainProgram = pname;
+  };
+})

@@ -231,6 +231,7 @@ rec {
           version = "$VERSION";
           release_name = "\${RELEASE_NAME:-}";
           orig_version = "$ORIG_VERSION";
+          tag = "\${TAG:-}";
         }}
       '';
     in
@@ -458,11 +459,11 @@ rec {
       };
       inherit (pkgData) version;
 
-      shAssetName = replaceStrings [ "%V" "%v" ] [ "\${1}" "\${2}" ] assetName;
+      shAssetName = replaceStrings [ "%V" "%v" ] [ "\${VERSION}" "\${RELEASE_NAME}" ] assetName;
       archive = myLib.isArchive assetName;
       hashScript = urlScript {
         inherit dirname archive;
-        url = "https://github.com/${owner}/${repo}/releases/download/\${1}/${shAssetName}";
+        url = "https://github.com/${owner}/${repo}/releases/download/\${TAG}/${shAssetName}";
       };
 
       src =
@@ -483,7 +484,9 @@ rec {
         VERSION=${importJSON "$VERSIONDATA" ".version"}
         ORIG_VERSION=${importJSON "$VERSIONDATA" ".orig_version"}
         RELEASE_NAME=${importJSON "$VERSIONDATA" ".release_name"}
-        ARCHIVEDATA=$(${hashScript} "$RELEASE_NAME" "$VERSION")
+        TAG=${importJSON "$VERSIONDATA" ".tag"}
+        export VERSION RELEASE_NAME TAG
+        ARCHIVEDATA=$(${hashScript})
         HASH=${importJSON "$ARCHIVEDATA" ".hash"}
         URL=${importJSON "$ARCHIVEDATA" ".url"}
 

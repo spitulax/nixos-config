@@ -7,15 +7,15 @@
 
   config = lib.mkIf config.configs.services.syncthing.enable {
     home.sessionVariables = {
-      STCONFDIR = "$XDG_CONFIG_HOME/syncthing";
-      STDATADIR = "$XDG_DATA_HOME/syncthing";
+      STCONFDIR = config.xdg.configHome + "/syncthing";
+      STDATADIR = config.xdg.dataHome + "/syncthing";
       STNODEFAULTFOLDER = 1;
     };
 
     services.syncthing = {
       enable = true;
       tray = {
-        enable = false;
+        enable = true;
         package = pkgs.syncthingtray;
         command = "syncthingtray";
       };

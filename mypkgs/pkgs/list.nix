@@ -22,6 +22,7 @@ rec {
   lexurgy = ignore (callPackage ./lexurgy { });
   mcpelauncher-client = ignoreUpdateable (callPackage ./mcpelauncher-client { });
   mcpelauncher-ui-qt = ignoreUpdateable (callPackage ./mcpelauncher-ui-qt { inherit mcpelauncher-client; });
+  metrolist = callPackage ./metrolist { };
   odin = ignore (callPackage ./odin { });
   odin-doc = ignore (callPackage ./odin-doc { odin = odin-git; });
   odin-git = ignore (callPackage ./odin-git { });

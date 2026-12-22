@@ -18,6 +18,7 @@ let
     ;
 
   cfg = config.configs.apps.mime;
+  cfg' = removeAttrs cfg [ "extraMimeGroups" ];
 
   mimeGroup = {
     text = [
@@ -100,49 +101,74 @@ let
 in
 {
   options.configs.apps.mime =
+    let
+      mimeOptionSubmodule = types.oneOf [
+        types.str
+        (types.submodule {
+          options = {
+            entry = mkOption {
+              type = types.nullOr types.str;
+              default = null;
+              description = "Desktop entry to open the corresponding file type.";
+            };
+            packages = mkOption {
+              type = types.listOf types.package;
+              default = [ ];
+              description = "Extra packages to install to be able to open with `entry`.";
+            };
+          };
+        })
+      ];
+    in
+
     mapAttrs
       (k: v:
         mkOption {
-          type = types.nullOr (types.oneOf [
-            types.str
-            (types.submodule {
-              options = {
-                entry = mkOption {
-                  type = types.nullOr types.str;
-                  default = null;
-                  description = "Desktop entry to open ${k} files.";
-                };
-                packages = mkOption {
-                  type = types.listOf types.package;
-                  default = [ ];
-                  description = "Extra packages to install to be able to open with `entry`.";
-                };
-              };
-            })
-          ]);
+          type = types.nullOr mimeOptionSubmodule;
           default = null;
           description = "Desktop entry to open ${k} files.";
         })
-      mimeGroup;
+      mimeGroup
+    // {
+      extraMimeGroups =
+        mkOption {
+          type = types.attrsOf mimeOptionSubmodule;
+          default = { };
+          description = "Extra mime groups.";
+        };
+    };
 
   config = {
     xdg.mimeApps = {
       enable = true;
+
       defaultApplications =
-        mergeAttrsList
+        mergeAttrsList (
           (attrValues
             (mapAttrs
               (k: v: genAttrs mimeGroup.${k} (_: v))
               (mapAttrs
                 (_: v: if builtins.isAttrs v then v.entry else v)
-                (stripAttrs cfg))))
-      ;
+                (stripAttrs cfg'))))
+          ++ [
+            (mapAttrs
+              (_: v: if builtins.isAttrs v then v.entry else v)
+              cfg.extraMimeGroups)
+          ]
+        );
+
+      defaultApplicationPackages =
+        builtins.concatLists (
+          (mapAttrsToList
+            (_: v: if builtins.isAttrs v then v.packages else [ ])
+            cfg')
+          ++
+          (mapAttrsToList
+            (_: v: if builtins.isAttrs v then v.packages else [ ])
+            cfg.extraMimeGroups)
+        );
     };
 
-    home.packages =
-      builtins.concatLists
-        (mapAttrsToList
-          (_: v: if builtins.isAttrs v then v.packages else [ ])
-          cfg);
+    xdg.configFile."mimeapps.list".force = true;
   };
 }

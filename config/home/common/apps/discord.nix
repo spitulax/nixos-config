@@ -12,5 +12,8 @@ in
     programs.vesktop = {
       enable = true;
     };
+    configs.apps.mime.extraMimeGroups = {
+      "x-scheme-handler/discord" = "vesktop.desktop";
+    };
   };
 }
