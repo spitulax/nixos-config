@@ -26,5 +26,9 @@ in
     programs = {
       kde-pim.enable = false;
     };
+
+    environment.sessionVariables = {
+      PINENTRY_KDE_USE_WALLET = "1";
+    };
   };
 }

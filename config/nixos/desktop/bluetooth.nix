@@ -19,8 +19,5 @@
       [General]
       Enable=Source
     '';
-    services.blueman = {
-      enable = true;
-    };
   };
 }

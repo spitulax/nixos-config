@@ -8,6 +8,10 @@ let
 in
 {
   config = lib.mkIf (cfg.enable && cfg.wmEnvironment) {
+    services.blueman = {
+      enable = true;
+    };
+
     environment.systemPackages = with pkgs.kdePackages; [
       kwallet
       kwallet-pam
